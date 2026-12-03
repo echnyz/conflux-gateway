@@ -1,0 +1,26 @@
+# Conflux（汇流）wrangler 配置示例
+# 用法：复制为 wrangler.toml，填上你自己的 D1 数据库 ID，然后 `wrangler deploy`。
+# 也可以不用这个文件，直接在 Cloudflare 控制台建 Worker 并粘贴 worker.js，
+# 再在控制台里绑定 D1、设置变量，效果一样。
+
+name = "conflux-gateway"
+main = "worker.js"
+compatibility_date = "2025-01-01"
+
+# D1 数据库绑定，绑定名必须叫 DB（代码里写死认这个名字）
+[[d1_databases]]
+binding = "DB"
+database_name = "conflux-gateway"
+database_id = "<在这里填你自己的 D1 数据库 ID>"
+
+# 非敏感的可选变量可以放这里（不写就用代码里的默认值）
+[vars]
+# ADMIN_PATH = "/admin"          # 管理入口路径，想隐蔽一点就改个别人猜不到的
+# TZ = "Asia/Shanghai"           # 每日额度的日界时区
+# GW_STREAM_FIRST_TIMEOUT_MS = "60000"   # 流式首块超时（毫秒）
+# GW_STREAM_IDLE_TIMEOUT_MS = "60000"    # 流式空闲超时（毫秒）
+
+# ⚠️ 敏感项千万不要写进这个文件（更不要提交到 git）！
+# 用 wrangler secret 单独设置：
+#   wrangler secret put ADMIN_PASSWORD      # 管理员密码（必填），同时也是主网关密钥
+#   wrangler secret put ENCRYPTION_SECRET   # 加密 D1 里 key 的密钥（可选，建议设置）
