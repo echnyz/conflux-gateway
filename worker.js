@@ -598,9 +598,10 @@ async function listAllProviders(env) {
   return out;
 }
 
-// 网关密钥的预设名单规范化：数组或逗号/空白分隔字符串 -> 去重后的逗号串（空 = 不限）
+// 网关密钥的预设名单规范化：数组或逗号分隔字符串 -> 去重后的逗号串（空 = 不限）
+// 注意：只能按逗号切——预设名可以含空格（如「OR-Flint 1.1」），按空白切会把名字拆断
 function normalizePresetList(v) {
-  const arr = Array.isArray(v) ? v : String(v == null ? "" : v).split(/[\s,，]+/);
+  const arr = Array.isArray(v) ? v : String(v == null ? "" : v).split(/[,，]+/);
   const seen = new Set();
   const out = [];
   for (const x of arr) { const s = String(x || "").trim(); if (s && !seen.has(s)) { seen.add(s); out.push(s); } }
